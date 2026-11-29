@@ -1,5 +1,7 @@
 # geo-probe
 
+# NOTICE: THIS IS A CLEANER VERSION THAN THE WORK IN PROGRESS VERSION, BUT IT STILL IS EXPERIMENTAL ALPHA SOFTWARE!
+
 **Independent planetary coordinate probe & free/open Sentinel COG extractor.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
