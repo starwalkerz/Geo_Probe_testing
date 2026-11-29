@@ -36,6 +36,19 @@ without inheriting this project's code or design choices.
   snapshot documents scope and limitations. This is *not* a legal
   compliance tool.
 
+The measurements should be used in practical applications as indicative. DYOR on the actual use case requirements on a case-by-case basis!
+
+For example:
+A value called:
+
+heuristic_shade_tree_canopy_cover_pct
+
+may look like a measurement of canopy cover.
+
+But spectral thresholds such as NDVI ≥ 0.65 and NDRE ≥ 0.32 are proxies whose meaning depends on season, biome, sensor conditions, understory, plantation configuration and local calibration.
+
+It is a heuristic. In all cases, additional data may be needed for passing the accuracy threshold needed for your application.
+
 ## Features
 
 - Validated WGS84 coordinate + bounding-box computation
