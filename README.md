@@ -154,6 +154,49 @@ Without raster dependencies, raster extraction and multi-date tensor functionali
 
 The README's existing old `geo-probe-agri` command should be removed. It should not be advertised until a working module and tested entry point exist.
 
+# Create a virtual environment
+
+python -m venv .venv
+
+# Activate it (Linux/Mac OS):
+
+source .venv/bin/activate
+
+# Windows Powershell:
+
+.\.venv\Scripts\Activate.ps1
+
+# Install the development environment:
+
+python -m pip install --upgrade pip
+python -m pip install -e ".[raster,dev]"
+
+# Run tests:
+
+pytest
+
+# Formatting check:
+
+ruff format --check .
+
+# Type check:
+
+mypy geo_probe
+
+# Build the distributions:
+
+python -m build
+
+
+
+Remove all old references to:
+
+```text
+geo-probe.git
+starwalkerz/geo-probe
+geo-probe-agri
+```
+
 ## 3. Other necessary repository edits
 
 ### `geo_probe/__init__.py`
