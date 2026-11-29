@@ -74,22 +74,34 @@ geo-probe --lat -0.4167 --lon 36.9500 --crop coffee
 
 ### Requirements
 
-- **Python 3.10 or newer.**
-- No runtime dependencies for the core snapshot builder, CLI, or HTTP
-  bridge. The stdlib is enough.
-- For direct Sentinel-2 band extraction:
-  - `rasterio` ≥ 1.3
-  - `numpy` ≥ 1.24
+- Python 3.10+
+- No mandatory third-party dependencies for metadata-only functionality.
+- Optional raster extraction requires `rasterio` and `numpy`.
 
-### From GitHub (recommended until a PyPI release exists)
+### Install from source
 
 ```bash
-# Core only (stdlib metadata + STAC + agri-underwriting rainfall/yield)
-pip install "geo-probe @ git+https://github.com/starwalkerz/geo-probe.git"
+git clone https://github.com/starwalkerz/Geo_Probe_testing.git
+cd Geo_Probe_testing
 
-# Core + raster support
-pip install "geo-probe[raster] @ git+https://github.com/starwalkerz/geo-probe.git"
+# Core package
+python -m pip install .
+
+# Core + raster extraction
+python -m pip install ".[raster]"
+
+# Development environment
+python -m pip install ".[raster,dev]"
 ```
+
+
+### From GitHub
+
+python -m pip install git+https://github.com/starwalkerz/Geo_Probe_testing.git
+
+# With raster support
+
+python -m pip install "geo-probe[raster] @ git+https://github.com/starwalkerz/Geo_Probe_testing.git"
 
 ### From source (for development)
 
@@ -98,6 +110,58 @@ git clone https://github.com/starwalkerz/geo-probe.git
 cd geo-probe
 pip install -e ".[raster,dev]"
 ```
+
+from geo_probe import GeoCoordinate, build_geo_snapshot
+
+coord = GeoCoordinate(
+    latitude=-0.4167,
+    longitude=36.9500,
+    radius_m=500.0,
+)
+
+snapshot = build_geo_snapshot(coord)
+
+print(snapshot["schema"])
+print(snapshot["schema_version"])
+print(snapshot)
+
+# Single day snapshot
+
+geo-probe --lat 62.2426 --lon 25.7473
+
+# Time series
+
+geo-probe \
+    --mode series \
+    --lat 62.2426 \
+    --lon 25.7473 \
+    --max-scenes 6 \
+    --temporal-mode even \
+    --tensors
+
+# HTTP bridge
+
+geo-probe-api --host 127.0.0.1 --port 8765
+
+The HTTP bridge is loopback-only.
+Optional dependencies
+Extra	Packages	Function
+raster	rasterio, numpy	Raster extraction, spectral indices, multi-date pixel-aligned arrays
+dev	pytest, ruff, mypy, build, twine	Development, testing and distribution
+all	rasterio, numpy	All raster-related capabilities
+
+Without raster dependencies, raster extraction and multi-date tensor functionality are unavailable. The package can still provide metadata and supported standard-library functionality.
+
+The README's existing old `geo-probe-agri` command should be removed. It should not be advertised until a working module and tested entry point exist.
+
+## 3. Other necessary repository edits
+
+### `geo_probe/__init__.py`
+
+Make sure the version is consistent with the package metadata. Your current repository already declares `1.0.0`; keep it aligned:
+
+```python
+__version__ = "1.0.0"
 
 ### Optional dependency groups
 
