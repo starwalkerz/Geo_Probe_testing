@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "geo-probe"
-version = "1.0.0"
+version = "0.1.0"
 description = "Open geospatial observation and Sentinel-2 extraction foundation"
 readme = "README.md"
 license = "MIT"
@@ -53,7 +53,8 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 
-# The core is intentionally standard-library-only.
+# Core dependencies are intentionally empty.
+# Metadata/STAC functionality is designed to work with the standard library.
 dependencies = []
 
 [project.optional-dependencies]
